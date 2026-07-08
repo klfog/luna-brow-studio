@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luna Brow Studio — Brow Shaping, Tinting &amp; Lamination</title>
+    <meta
+      name="description"
+      content="Luna Brow Studio is a small, appointment-only brow studio offering shaping, tinting, and lamination."
+    />
+
+    <!-- Google Fonts: Libre Baskerville (logo/headings) + Lato (body/UI). Two fonts total. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Palette: warm white / taupe / espresso text / muted clay-rose accent.
+      Beige is used sparingly so the page doesn't feel washed out. */
+      :root {
+        --color-bg: #fcfaf7; /* page background, closer to white */
+        --color-bg-soft: #efe5d8; /* used only on a couple of sections */
+        --color-card: #ffffff;
+        --color-taupe: #bba98f; /* borders, dividers */
+        --color-text: #241c17; /* main text */
+        --color-text-soft: #6b5d51; /* secondary text */
+        --color-accent: #9c6b52; /* buttons, links */
+        --color-accent-dk: #7e5340; /* hover state */
+        --color-gold: #c6a15b; /* used sparingly: divider mark, star ratings */
+
+        --font-display:
+          "Libre Baskerville", serif; /* logo, headings, prices, FAQ questions, quotes */
+        --font-body: "Lato", sans-serif; /* everything else */
+
+        --max-width: 1120px;
+        --radius: 4px;
+
+        --space-1: 0.5rem;
+        --space-2: 1rem;
+        --space-3: 1.5rem;
+        --space-4: 2.5rem;
+        --space-5: 4rem;
+        --space-6: 6rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      /* Reset & base */
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        background: var(--color-bg);
+        color: var(--color-text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        line-height: 1.25;
+        margin: 0;
+        color: var(--color-text);
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 var(--space-3);
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--color-accent-dk);
+        outline-offset: 3px;
+      }
+
+      section {
+        padding: var(--space-6) 0;
+      }
+      .section-alt {
+        background: var(--color-bg-soft);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+        margin-bottom: var(--space-2);
+        font-weight: 700;
+      }
+
+      .section-heading {
+        max-width: 640px;
+        margin-bottom: var(--space-4);
+      }
+      .section-heading h2 {
+        font-size: clamp(1.65rem, 3.4vw, 2.2rem);
+        margin-bottom: var(--space-2);
+      }
+      .section-heading p {
+        color: var(--color-text-soft);
+        font-size: 1.05rem;
+      }
+
+      /* Small recurring divider mark, used under a few headings */
+      .section-mark {
+        display: block;
+        width: 56px;
+        height: 1px;
+        background: var(--color-taupe);
+        margin: var(--space-2) 0;
+      }
+
+      /* Buttons & links */
+      .btn {
+        display: inline-block;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        padding: 0.9rem 2rem;
+        border-radius: var(--radius);
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .btn-primary {
+        background: var(--color-accent);
+        color: var(--color-bg);
+      }
+      .btn-primary:hover {
+        background: var(--color-accent-dk);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--color-text);
+        border-color: var(--color-text);
+      }
+      .btn-outline:hover {
+        background: var(--color-text);
+        color: var(--color-bg);
+      }
+
+      .text-link {
+        color: var(--color-accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .text-link:hover {
+        color: var(--color-accent-dk);
+      }
+
+      /* Header / nav */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(252, 250, 247, 0.94);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid var(--color-taupe);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--space-2) var(--space-3);
+        max-width: var(--max-width);
+        margin: 0 auto;
+      }
+      .logo {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.3rem;
+        letter-spacing: 0.01em;
+      }
+      .nav-links {
+        display: none;
+        gap: var(--space-4);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 0.9rem;
+        font-weight: 400;
+      }
+      .nav-links a {
+        text-decoration: none;
+      }
+      .nav-links a:hover {
+        color: var(--color-accent);
+      }
+      .nav-cta {
+        display: none;
+      }
+
+      @media (min-width: 800px) {
+        .nav-links {
+          display: flex;
+        }
+        .nav-cta {
+          display: inline-block;
+        }
+      }
+
+      /* Hero */
+      .hero {
+        padding: var(--space-5) 0 var(--space-6);
+      }
+      .hero .container {
+        display: grid;
+        gap: var(--space-4);
+        align-items: center;
+      }
+      .hero-copy .eyebrow {
+        margin-bottom: var(--space-3);
+      }
+      .hero h1 {
+        font-size: clamp(2.1rem, 5vw, 3rem);
+        max-width: 15ch;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--color-accent);
+      }
+      .hero-sub {
+        margin-top: var(--space-3);
+        max-width: 46ch;
+        color: var(--color-text-soft);
+        font-size: 1.1rem;
+      }
+      .hero-actions {
+        margin-top: var(--space-4);
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+      }
+      .hero-image {
+        position: relative;
+        border-radius: var(--radius);
+        overflow: hidden;
+        aspect-ratio: 5 / 4;
+      }
+      .hero-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      @media (min-width: 900px) {
+        .hero .container {
+          grid-template-columns: 1.1fr 0.9fr;
+          align-items: end;
+        }
+        .hero-image {
+          align-self: end;
+        }
+      }
+
+      /* About */
+      .about .container {
+        display: grid;
+        gap: var(--space-4);
+      }
+      .about-image {
+        border-radius: var(--radius);
+        overflow: hidden;
+        aspect-ratio: 16 / 9;
+      }
+      .about-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .about-copy p {
+        color: var(--color-text-soft);
+        margin-top: var(--space-2);
+      }
+      .about-copy p + p {
+        margin-top: var(--space-3);
+      }
+
+      @media (min-width: 900px) {
+        .about .container {
+          grid-template-columns: 0.85fr 1.15fr;
+          align-items: center;
+        }
+      }
+
+      /* Services grid */
+      .card-grid {
+        display: grid;
+        gap: var(--space-3);
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 640px) {
+        .card-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 980px) {
+        .card-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .service-card {
+        background: var(--color-card);
+        border: 1px solid var(--color-taupe);
+        border-radius: var(--radius);
+        padding: var(--space-3);
+        display: flex;
+        flex-direction: column;
+      }
+      .service-card h3 {
+        font-size: 1.15rem;
+        margin-bottom: var(--space-2);
+      }
+      .service-card p {
+        color: var(--color-text-soft);
+        font-size: 0.95rem;
+        flex-grow: 1;
+      }
+
+      /* Pricing — no row is visually featured */
+      .pricing-table {
+        background: var(--color-card);
+        border: 1px solid var(--color-taupe);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .price-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: var(--space-2);
+        padding: var(--space-3);
+        border-bottom: 1px solid var(--color-bg-soft);
+      }
+      .price-row:last-child {
+        border-bottom: none;
+      }
+      .price-name {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+      .price-desc {
+        color: var(--color-text-soft);
+        font-size: 0.9rem;
+        margin-top: 0.2rem;
+      }
+      .price-amount {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.25rem;
+        color: var(--color-accent-dk);
+        white-space: nowrap;
+      }
+
+      /* What to expect */
+      .why-grid {
+        display: grid;
+        gap: var(--space-4);
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 700px) {
+        .why-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .why-item {
+        display: flex;
+        gap: var(--space-2);
+      }
+      .why-number {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: 1.3rem;
+        color: var(--color-gold);
+        flex-shrink: 0;
+      }
+      .why-item h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.35rem;
+      }
+      .why-item p {
+        color: var(--color-text-soft);
+        font-size: 0.95rem;
+      }
+
+      /* Gallery */
+      .gallery-grid {
+        display: grid;
+        gap: var(--space-3);
+        grid-template-columns: repeat(2, 1fr);
+      }
+      @media (min-width: 700px) {
+        .gallery-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      .gallery-item {
+        position: relative;
+        border-radius: var(--radius);
+        overflow: hidden;
+        aspect-ratio: 3 / 4;
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .gallery-tag {
+        position: absolute;
+        top: var(--space-1);
+        left: var(--space-1);
+        background: rgba(252, 250, 247, 0.92);
+        color: var(--color-text);
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.25rem 0.6rem;
+        border-radius: var(--radius);
+      }
+
+      /* Testimonials */
+      .testimonial-grid {
+        display: grid;
+        gap: var(--space-3);
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 780px) {
+        .testimonial-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .testimonial-card {
+        background: var(--color-card);
+        border: 1px solid var(--color-taupe);
+        border-radius: var(--radius);
+        padding: var(--space-3);
+      }
+      .stars {
+        color: var(--color-gold);
+        letter-spacing: 0.15em;
+        margin-bottom: var(--space-2);
+        font-size: 0.95rem;
+      }
+      .testimonial-quote {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: 1.02rem;
+        color: var(--color-text);
+      }
+      .testimonial-author {
+        margin-top: var(--space-2);
+        font-size: 0.85rem;
+        color: var(--color-text-soft);
+      }
+
+      /* FAQ accordion */
+      .faq-list {
+        max-width: 760px;
+      }
+      .faq-item {
+        border-bottom: 1px solid var(--color-taupe);
+      }
+      .faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-3) 0;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1rem;
+      }
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq-icon {
+        flex-shrink: 0;
+        width: 22px;
+        height: 22px;
+        position: relative;
+      }
+      .faq-icon::before,
+      .faq-icon::after {
+        content: "";
+        position: absolute;
+        background: var(--color-accent);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .faq-icon::before {
+        width: 14px;
+        height: 2px;
+      }
+      .faq-icon::after {
+        width: 2px;
+        height: 14px;
+        transition: transform 0.2s ease;
+      }
+      details[open] .faq-icon::after {
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
+      .faq-item p {
+        color: var(--color-text-soft);
+        padding-bottom: var(--space-3);
+        max-width: 60ch;
+        font-family: var(--font-body);
+      }
+
+      /* Final CTA */
+      .final-cta {
+        background: var(--color-text);
+        color: var(--color-bg);
+        text-align: center;
+      }
+      .final-cta h2 {
+        color: var(--color-bg);
+        font-size: clamp(1.65rem, 4vw, 2.2rem);
+        max-width: 22ch;
+        margin: 0 auto;
+      }
+      .final-cta p {
+        color: #d8ccc0;
+        margin-top: var(--space-2);
+        max-width: 46ch;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .final-cta .hero-actions {
+        justify-content: center;
+        margin-top: var(--space-4);
+      }
+      .final-cta .btn-outline {
+        color: var(--color-bg);
+        border-color: var(--color-bg);
+      }
+      .final-cta .btn-outline:hover {
+        background: var(--color-bg);
+        color: var(--color-text);
+      }
+
+      /* Footer */
+      .site-footer {
+        background: var(--color-bg-soft);
+        padding: var(--space-5) 0 var(--space-3);
+        font-size: 0.9rem;
+      }
+      .footer-grid {
+        display: grid;
+        gap: var(--space-4);
+        grid-template-columns: 1fr;
+        padding-bottom: var(--space-4);
+      }
+      @media (min-width: 700px) {
+        .footer-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .footer-grid h4 {
+        font-family: var(--font-body);
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: var(--space-2);
+        color: var(--color-accent-dk);
+      }
+      .footer-grid p,
+      .footer-grid li {
+        color: var(--color-text-soft);
+      }
+      .footer-grid ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .footer-grid li {
+        margin-bottom: 0.4rem;
+      }
+      .hours-row {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-2);
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--color-taupe);
+        padding-top: var(--space-3);
+        text-align: center;
+        color: var(--color-text-soft);
+        font-size: 0.8rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sticky header / nav. "Book Now" opens an email with a booking request. -->
+    <header class="site-header">
+      <nav class="nav">
+        <span class="logo">Luna Brow Studio</span>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <a
+          href="mailto:hello@lunabrowstudio.com?subject=Booking%20Request"
+          class="btn btn-primary nav-cta"
+          >Book Now</a
+        >
+      </nav>
+    </header>
+
+    <main>
+      <!-- 1. Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-copy">
+            <span class="eyebrow">Brow Shaping · Tinting · Lamination</span>
+            <h1>Brows shaped to suit <em>you</em>.</h1>
+            <span class="section-mark" aria-hidden="true"></span>
+            <p class="hero-sub">
+              Brow shaping, tinting, and lamination in a cozy, appointment-only
+              studio. Simple, careful, and tailored to your natural features.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                href="mailto:hello@lunabrowstudio.com?subject=Booking%20Request"
+                class="btn btn-primary"
+                >Book an Appointment</a
+              >
+              <a href="#services" class="btn btn-outline">View Services</a>
+            </div>
+          </div>
+          <div class="hero-image">
+            <img
+              src="images/hero.jpg"
+              alt="A client having her eyebrows shaped by a beauty professional"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. About -->
+      <section class="about section-alt" id="about">
+        <div class="container">
+          <div class="about-image">
+            <img
+              src="images/about.png"
+              alt="A small studio room"
+              loading="lazy"
+            />
+          </div>
+          <div class="about-copy">
+            <span class="eyebrow">About Luna</span>
+            <h2>A Studio Established in 2019</h2>
+            <span class="section-mark" aria-hidden="true"></span>
+            <p>
+              Luna Brow Studio is a small brow studio for clients who want a
+              clean, natural result. Before each service, we take a few minutes
+              to look at your brow growth, face shape, and usual routine.
+            </p>
+            <p>
+              From there, we shape carefully and only recommend treatments that
+              make sense for you.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Services — matches the Pricing list below; only priced services are listed -->
+      <section class="services" id="services">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Services</span>
+            <h2>Services</h2>
+            <p>
+              Choose a single treatment or combine services for a fuller
+              refresh.
+            </p>
+          </div>
+          <div class="card-grid">
+            <div class="service-card">
+              <h3>Threading</h3>
+              <p>
+                Precise hair removal for clean edges, especially around the brow
+                line.
+              </p>
+            </div>
+
+            <div class="service-card">
+              <h3>Brow Shaping</h3>
+              <p>
+                A clean-up and reshape using tweezing, waxing, or both,
+                depending on your skin and brow growth.
+              </p>
+            </div>
+
+            <div class="service-card">
+              <h3>Shape &amp; Tint</h3>
+              <p>
+                Brow shaping with soft color added to help fair or sparse brows
+                look fuller.
+              </p>
+            </div>
+
+            <div class="service-card">
+              <h3>Brow Lamination</h3>
+              <p>
+                A smoothing treatment that helps brow hairs sit neatly and look
+                fuller for several weeks.
+              </p>
+            </div>
+
+            <div class="service-card">
+              <h3>Full Brow Restyle</h3>
+              <p>
+                A longer appointment for brows that need correction, mapping, or
+                a new shape after over-plucking.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Pricing — same order as Services, cheapest to most expensive, no row featured -->
+      <section class="pricing section-alt" id="pricing">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Pricing</span>
+            <h2>Pricing</h2>
+            <p>
+              Straightforward pricing. Every appointment includes a short
+              consultation.
+            </p>
+          </div>
+
+          <div class="pricing-table">
+            <div class="price-row">
+              <div>
+                <div class="price-name">Threading</div>
+                <div class="price-desc">Brows only, 20 minutes</div>
+              </div>
+              <div class="price-amount">$25</div>
+            </div>
+            <div class="price-row">
+              <div>
+                <div class="price-name">Brow Shaping</div>
+                <div class="price-desc">Tweezing &amp; waxing, 30 minutes</div>
+              </div>
+              <div class="price-amount">$35</div>
+            </div>
+            <div class="price-row">
+              <div>
+                <div class="price-name">Shape &amp; Tint</div>
+                <div class="price-desc">
+                  Our most-booked combination, 45 minutes
+                </div>
+              </div>
+              <div class="price-amount">$55</div>
+            </div>
+            <div class="price-row">
+              <div>
+                <div class="price-name">Brow Lamination</div>
+                <div class="price-desc">Includes shaping, 60 minutes</div>
+              </div>
+              <div class="price-amount">$75</div>
+            </div>
+            <div class="price-row">
+              <div>
+                <div class="price-name">Full Brow Restyle Consultation</div>
+                <div class="price-desc">
+                  Mapping, shaping &amp; tint, 75 minutes
+                </div>
+              </div>
+              <div class="price-amount">$95</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. What to expect -->
+      <section class="why" id="why">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">At Luna</span>
+            <h2>What To Expect</h2>
+          </div>
+          <div class="why-grid">
+            <div class="why-item">
+              <span class="why-number">01</span>
+              <div>
+                <h3>Time To Talk First</h3>
+                <p>Every appointment starts with a quick consultation.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <span class="why-number">02</span>
+              <div>
+                <h3>Careful Shaping</h3>
+                <p>
+                  We work with your natural brows instead of forcing a trend.
+                </p>
+              </div>
+            </div>
+            <div class="why-item">
+              <span class="why-number">03</span>
+              <div>
+                <h3>Gentle Products</h3>
+                <p>We use products chosen with sensitive skin in mind.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <span class="why-number">04</span>
+              <div>
+                <h3>Clear Recommendations</h3>
+                <p>If a service is not the right fit, we will tell you.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Gallery -->
+      <section class="gallery section-alt" id="gallery">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Our Work</span>
+            <h2>Recent Work</h2>
+            <p>A few examples of brow shaping, tinting, and lamination.</p>
+          </div>
+          <div class="gallery-grid">
+            <div class="gallery-item">
+              <span class="gallery-tag">Before</span>
+              <img
+                src="images/before-brow1.png"
+                alt="Close-up of a client's brow area"
+                loading="lazy"
+              />
+            </div>
+            <div class="gallery-item">
+              <span class="gallery-tag">After</span>
+              <img
+                src="images/after-brow1.png"
+                alt="Client having her brows shaped"
+                loading="lazy"
+              />
+            </div>
+            <div class="gallery-item">
+              <span class="gallery-tag">Before</span>
+              <img
+                src="images/before-brow2.png"
+                alt="Close-up of an eye and brow"
+                loading="lazy"
+              />
+            </div>
+            <div class="gallery-item">
+              <span class="gallery-tag">After</span>
+              <img
+                src="images/after-brow2.png"
+                alt="Close-up of an eye and brow"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Testimonials -->
+      <section class="testimonials" id="testimonials">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Client Words</span>
+            <h2>What Clients Say</h2>
+          </div>
+          <div class="testimonial-grid">
+            <div class="testimonial-card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="testimonial-quote">
+                "They actually looked at my face shape before touching anything.
+                First time my brows have grown back even on both sides."
+              </p>
+              <p class="testimonial-author">— Mei L.</p>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="testimonial-quote">
+                "Tried the lamination on a whim, now I go back every six weeks.
+                Small change, but it makes my mornings a lot faster."
+              </p>
+              <p class="testimonial-author">— Priya S.</p>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="testimonial-quote">
+                "No pressure to add on extra stuff, which I appreciated. Already
+                booked my next one before I left."
+              </p>
+              <p class="testimonial-author">— Hannah W.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. FAQ — native details/summary, no JS required for it to function -->
+      <section class="faq section-alt" id="faq">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">FAQ</span>
+            <h2>Common Questions</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>
+                How long does an appointment take?<span class="faq-icon"></span>
+              </summary>
+              <p>
+                Most shaping appointments run 30–45 minutes. Lamination and full
+                restyles are closer to an hour, since they include a
+                consultation.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                Do you take walk-ins?<span class="faq-icon"></span>
+              </summary>
+              <p>
+                We're appointment-only. Email us and we'll usually get you in
+                within a few hours.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                How should I prepare for a tint or lamination?<span
+                  class="faq-icon"
+                ></span>
+              </summary>
+              <p>
+                Come with clean skin and no makeup on the brow area. If your
+                skin is sensitive, it also helps to skip caffeine beforehand.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                What's your cancellation policy?<span class="faq-icon"></span>
+              </summary>
+              <p>
+                Please give us at least 24 hours' notice so we can offer the
+                slot to someone else. Late cancellations may include a small
+                fee.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                Is brow lamination okay for sensitive skin?<span
+                  class="faq-icon"
+                ></span>
+              </summary>
+              <p>
+                Usually, yes. We use fragrance-free products and do a patch test
+                for anyone trying lamination for the first time.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Final booking CTA -->
+      <section class="final-cta" id="booking">
+        <div class="container">
+          <h2>Book Your Appointment</h2>
+          <p>
+            Email us a couple of times that work for you and we'll confirm the
+            rest.
+          </p>
+          <div class="hero-actions">
+            <a
+              href="mailto:hello@lunabrowstudio.com?subject=Booking%20Request"
+              class="btn btn-primary"
+              >Book an Appointment</a
+            >
+            <a href="#pricing" class="btn btn-outline">See Pricing</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 10. Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>Luna Brow Studio</h4>
+            <p>
+              A small, appointment-only brow studio offering shaping, tinting,
+              and lamination.
+            </p>
+          </div>
+
+          <div>
+            <h4>Opening Hours</h4>
+            <ul>
+              <li class="hours-row">
+                <span>Mon – Fri</span><span>10:00 – 19:00</span>
+              </li>
+              <li class="hours-row">
+                <span>Saturday</span><span>12:00 – 19:00</span>
+              </li>
+              <li class="hours-row"><span>Sunday</span><span>Closed</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li>By appointment only</li>
+              <li>
+                <a class="text-link" href="mailto:hello@lunabrowstudio.com"
+                  >hello@lunabrowstudio.com</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Zifey. Demo website concept for portfolio use.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Minimal JS: only closes other open FAQ items when a new one is opened -->
+    <script>
+      const faqItems = document.querySelectorAll(".faq-item");
+      faqItems.forEach((item) => {
+        item.addEventListener("toggle", () => {
+          if (item.open) {
+            faqItems.forEach((other) => {
+              if (other !== item) other.open = false;
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
